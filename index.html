@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Boon | 富山・氷見 海の見えるカフェ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #F6F1E9;
+      --bg-alt:       #EDE5D8;
+      --bg-dark:      #2A1F14;
+      --white:        #FDFAF4;
+      --text:         #2E2218;
+      --text-muted:   #8A7260;
+      --accent:       #C4935A;
+      --accent-light: #E8C99A;
+      --ocean:        #6B9FB5;
+      --ocean-light:  #B2CFD9;
+      --border:       #DDD4C4;
+
+      --ff-serif-en:  'Cormorant Garamond', Georgia, serif;
+      --ff-serif-jp:  'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+      --ff-sans:      'Noto Sans JP', 'Hiragino Sans', sans-serif;
+
+      --max-w: 1120px;
+      --section-py: 100px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── Reveal animation ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.30s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ─── Section label ─── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--ff-serif-en);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* ─── Section heading ─── */
+    .section-heading {
+      font-family: var(--ff-serif-jp);
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      line-height: 1.4;
+      letter-spacing: 0.05em;
+    }
+
+    .section-heading-en {
+      font-family: var(--ff-serif-en);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 22px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(246, 241, 233, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 16px 40px;
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo .en {
+      font-family: var(--ff-serif-en);
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      transition: color 0.4s;
+    }
+    .nav-logo .jp {
+      font-family: var(--ff-sans);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.7);
+      margin-top: 2px;
+      transition: color 0.4s;
+    }
+    .nav.scrolled .nav-logo .en { color: var(--text); }
+    .nav.scrolled .nav-logo .jp { color: var(--text-muted); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-family: var(--ff-serif-en);
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.3s, opacity 0.3s;
+    }
+    .nav-links a:hover { opacity: 0.7; }
+    .nav.scrolled .nav-links a { color: var(--text-muted); }
+
+    .nav-instagram {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.8);
+      transition: color 0.4s;
+    }
+    .nav.scrolled .nav-instagram { color: var(--text-muted); }
+    .nav-instagram svg { width: 16px; height: 16px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(30,50,65,0.12) 0%,
+          rgba(20,35,50,0.05) 35%,
+          rgba(20,35,50,0.25) 65%,
+          rgba(15,20,25,0.65) 100%
+        ),
+        url('images/beach-night.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Ocean wave detail */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: 38%;
+      left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    }
+
+    /* Horizon shimmer */
+    .hero-shimmer {
+      position: absolute;
+      top: 42%;
+      left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(180deg,
+        transparent,
+        rgba(200,230,240,0.15),
+        transparent
+      );
+      animation: shimmer 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.5); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 0 60px 80px;
+      color: var(--white);
+    }
+
+    .hero-label {
+      font-family: var(--ff-serif-en);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--ff-serif-en);
+      font-size: clamp(56px, 9vw, 110px);
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title-jp {
+      font-family: var(--ff-serif-jp);
+      font-size: clamp(14px, 2vw, 20px);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 28px;
+    }
+
+    .hero-tagline {
+      font-family: var(--ff-serif-jp);
+      font-size: clamp(13px, 1.5vw, 16px);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.75);
+      line-height: 2;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      right: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.6);
+      font-family: var(--ff-serif-en);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── CONCEPT ─── */
+    .concept {
+      padding: var(--section-py) 0;
+      background: var(--white);
+    }
+
+    .concept-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept-text { padding-right: 20px; }
+
+    .concept-text p {
+      font-family: var(--ff-serif-jp);
+      font-size: 15px;
+      line-height: 2.2;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    .concept-text p + p { margin-top: 16px; }
+
+    .concept-image {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .concept-image-bg {
+      width: 100%;
+      height: 100%;
+      background: url('images/terrace.jpg') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Window frame overlay to suggest ocean view from inside */
+    .concept-window {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .concept-window::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(180deg, transparent, rgba(200,180,150,0.4));
+    }
+
+    .concept-accent {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 120px;
+      height: 120px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .concept-accent-2 {
+      position: absolute;
+      bottom: 30px;
+      left: -30px;
+      width: 80px;
+      height: 80px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+
+    /* ─── MENU ─── */
+    .menu {
+      padding: var(--section-py) 0;
+      background: var(--bg);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .menu-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+
+    .menu-card-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s ease;
+    }
+
+    .menu-card:hover .menu-card-bg {
+      transform: scale(1.05);
+    }
+
+    .menu-card-bg.lunch {
+      background: url('images/food.jpg') center/cover;
+    }
+    .menu-card-bg.dinner {
+      background: url('images/beach-night.jpg') center/cover;
+    }
+    .menu-card-bg.sweets {
+      background: url('images/beach.jpg') center/cover;
+    }
+
+    .menu-card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 32px;
+      background: linear-gradient(180deg, transparent 40%, rgba(20,15,10,0.7) 100%);
+    }
+
+    .menu-card.dinner .menu-card-overlay {
+      background: linear-gradient(180deg, transparent 30%, rgba(10,15,25,0.8) 100%);
+    }
+
+    .menu-card-label {
+      font-family: var(--ff-serif-en);
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 8px;
+    }
+
+    .menu-card-title {
+      font-family: var(--ff-serif-jp);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .menu-card-desc {
+      font-size: 12px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .menu-card-price {
+      margin-top: 16px;
+      font-family: var(--ff-serif-en);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--accent-light);
+    }
+
+    /* ─── SPECIALS ─── */
+    .specials {
+      padding: var(--section-py) 0;
+      background: var(--bg-dark);
+      color: var(--white);
+    }
+
+    .specials-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .specials-header .section-label {
+      justify-content: center;
+      color: var(--accent-light);
+    }
+    .specials-header .section-label::after {
+      background: var(--accent-light);
+    }
+    .specials-header .section-heading {
+      color: var(--white);
+    }
+
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .special-card {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 36px 28px;
+      text-align: center;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .special-card:hover {
+      border-color: var(--accent);
+      background: rgba(196,147,90,0.05);
+    }
+
+    .special-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 20px;
+    }
+
+    .special-card h3 {
+      font-family: var(--ff-serif-jp);
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .special-card p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery {
+      padding: var(--section-py) 0;
+      background: var(--white);
+    }
+
+    .gallery-header {
+      margin-bottom: 48px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 6px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+    }
+
+    .gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1; }
+    .gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1; }
+    .gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1; }
+    .gallery-item:nth-child(4) { grid-column: 1 / 4; grid-row: 2; }
+    .gallery-item:nth-child(5) { grid-column: 4 / 9; grid-row: 2; }
+    .gallery-item:nth-child(6) { grid-column: 9 / 13; grid-row: 2; }
+
+    .gallery-photo {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s ease;
+    }
+
+    .gallery-item:hover .gallery-photo {
+      transform: scale(1.05);
+    }
+
+    .gallery-photo.g1 {
+      background: url('images/beach-night.jpg') center/cover;
+    }
+    .gallery-photo.g2 {
+      background: url('images/food.jpg') center/cover;
+    }
+    .gallery-photo.g3 {
+      background: url('images/terrace.jpg') center/cover;
+    }
+    .gallery-photo.g4 {
+      background: url('images/beach.jpg') center/cover;
+    }
+    .gallery-photo.g5 {
+      background: url('images/terrace.jpg') center/cover;
+    }
+    .gallery-photo.g6 {
+      background: url('images/beach-night.jpg') center/cover;
+    }
+
+    .gallery-caption {
+      margin-top: 24px;
+      text-align: center;
+      font-family: var(--ff-serif-en);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .gallery-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      transition: opacity 0.3s;
+    }
+    .gallery-instagram:hover { opacity: 0.7; }
+
+    /* ─── INFO ─── */
+    .info {
+      padding: var(--section-py) 0;
+      background: var(--bg);
+    }
+
+    .info-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .info-block + .info-block { margin-top: 48px; }
+
+    .info-block h3 {
+      font-family: var(--ff-serif-jp);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 24px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .info-row dt {
+      width: 120px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      padding-top: 2px;
+    }
+
+    .info-row dd {
+      line-height: 1.9;
+    }
+
+    .info-note {
+      margin-top: 16px;
+      padding: 16px 20px;
+      background: var(--bg-alt);
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    .info-map {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, #D8E5E8 0%, #B8CCD4 40%, #98B5BF 70%, #C8D0C8 100%);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .info-map-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .info-map-marker {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -100%);
+    }
+
+    .info-map-pin {
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .info-map-label {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, 16px);
+      background: var(--white);
+      color: var(--text);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 2px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      white-space: nowrap;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--ff-serif-en);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .btn-map:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bg-dark);
+      color: rgba(255,255,255,0.6);
+      padding: 70px 0 40px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .logo-en {
+      font-family: var(--ff-serif-en);
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-brand .logo-jp {
+      font-family: var(--ff-serif-jp);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 24px;
+    }
+
+    .footer-brand p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .footer-col h4 {
+      font-family: var(--ff-serif-en);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul li {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 13px;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.55);
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-sns {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-sns a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      color: rgba(255,255,255,0.5);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .footer-sns a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── Announcement bar ─── */
+    .announcement {
+      background: var(--accent);
+      color: var(--white);
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── Mobile ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: rgba(255,255,255,0.9);
+      transition: background 0.4s;
+    }
+
+    .nav.scrolled .hamburger span { background: var(--text); }
+
+    @media (max-width: 900px) {
+      :root { --section-py: 70px; }
+
+      .container { padding: 0 24px; }
+
+      .nav { padding: 18px 24px; }
+      .nav.scrolled { padding: 14px 24px; }
+
+      .nav-links { display: none; }
+      .nav-instagram { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-content { padding: 0 24px 60px; }
+      .hero-scroll { right: 24px; }
+
+      .concept-inner { grid-template-columns: 1fr; gap: 40px; }
+      .concept-text { padding-right: 0; }
+      .concept-image { aspect-ratio: 4/3; }
+
+      .menu-grid { grid-template-columns: 1fr; gap: 2px; }
+      .menu-card { aspect-ratio: 5/3; }
+
+      .specials-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 200px);
+      }
+      .gallery-item:nth-child(1) { grid-column: 1 / 2; grid-row: 1; }
+      .gallery-item:nth-child(2) { grid-column: 2 / 3; grid-row: 1; }
+      .gallery-item:nth-child(3) { grid-column: 1 / 2; grid-row: 2; }
+      .gallery-item:nth-child(4) { grid-column: 2 / 3; grid-row: 2; }
+      .gallery-item:nth-child(5) { grid-column: 1 / 2; grid-row: 3; }
+      .gallery-item:nth-child(6) { grid-column: 2 / 3; grid-row: 3; }
+
+      .info-inner { grid-template-columns: 1fr; gap: 48px; }
+
+      .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement -->
+  <div class="announcement">
+    🌙 夜カフェ 4/11（金）より再開します — Night Café returns April 11
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">
+      <span class="en">The Boon</span>
+      <span class="jp">ザブーン</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#special">Special</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#info">Access</a></li>
+    </ul>
+    <a href="https://www.instagram.com/__theboon__/" target="_blank" rel="noopener" class="nav-instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      @__theboon__
+    </a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-shimmer"></div>
+
+    <div class="hero-content">
+      <p class="hero-label">Himi, Toyama — Shimao Beach</p>
+      <h1 class="hero-title">The Boon</h1>
+      <p class="hero-title-jp">ザブーン</p>
+      <p class="hero-tagline">
+        海を感じる癒しの空間で<br>くつろぎのひと時を
+      </p>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="concept" id="concept">
+    <div class="container">
+      <div class="concept-inner">
+        <div class="concept-text">
+          <div class="section-label reveal">Concept</div>
+          <h2 class="section-heading reveal reveal-delay-1">
+            波音と<br>珈琲の間
+          </h2>
+          <p class="reveal reveal-delay-2">
+            富山県氷見市・島尾海岸のすぐそばに佇む海辺のカフェ「The Boon」。
+            窓の向こうに広がる富山湾の穏やかな海を眺めながら、
+            ゆったりとした時間をお過ごしください。
+          </p>
+          <p class="reveal reveal-delay-2">
+            ランチ・カフェタイムはウォークイン制。
+            日常のざわめきを忘れ、波音とともにくつろぐひとときを。
+            ディナーはコース料理を完全予約制にてご案内しています。
+          </p>
+          <p class="reveal reveal-delay-3">
+            雑誌『CLASSY.』をはじめ各メディアに取り上げていただいた
+            氷見を代表するカフェとして、地元の食材と季節を大切にした
+            料理・スイーツをご提供しています。
+          </p>
+        </div>
+
+        <div class="concept-image reveal reveal-delay-2">
+          <div class="concept-image-bg"></div>
+          <div class="concept-window"></div>
+          <div class="concept-accent"></div>
+          <div class="concept-accent-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <div class="section-label reveal" style="justify-content:center">Menu</div>
+        <h2 class="section-heading-en reveal reveal-delay-1">Our Menu</h2>
+      </div>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Lunch -->
+      <div class="menu-card reveal">
+        <div class="menu-card-bg lunch"></div>
+        <div class="menu-card-overlay">
+          <span class="menu-card-label">11:30 – 16:00</span>
+          <h3 class="menu-card-title">ランチ & カフェ<br><small style="font-size:14px;opacity:.8">Lunch & Café</small></h3>
+          <p class="menu-card-desc">
+            季節の食材を使ったランチプレートや、<br>
+            自家製スイーツ、こだわりのドリンクを。<br>
+            予約不要・ウォークインでどうぞ。
+          </p>
+          <span class="menu-card-price">Walk-in only · No reservation</span>
+        </div>
+      </div>
+
+      <!-- Dinner -->
+      <div class="menu-card reveal reveal-delay-1">
+        <div class="menu-card-bg dinner"></div>
+        <div class="menu-card-overlay">
+          <span class="menu-card-label">17:30 – 21:00</span>
+          <h3 class="menu-card-title">ディナー<br><small style="font-size:14px;opacity:.8">Dinner Course</small></h3>
+          <p class="menu-card-desc">
+            5名様以上の完全予約制コース料理。<br>
+            富山の食材を活かした特別な一夜を<br>
+            海辺の空間でお楽しみください。
+          </p>
+          <span class="menu-card-price">5名以上 · 完全予約制</span>
+        </div>
+      </div>
+
+      <!-- Sweets -->
+      <div class="menu-card reveal reveal-delay-2">
+        <div class="menu-card-bg sweets"></div>
+        <div class="menu-card-overlay">
+          <span class="menu-card-label">Seasonal</span>
+          <h3 class="menu-card-title">スイーツ & ドリンク<br><small style="font-size:14px;opacity:.8">Sweets & Drinks</small></h3>
+          <p class="menu-card-desc">
+            不定期販売のマラサダや季節のケーキ、<br>
+            濃厚ミルクレープ。珈琲・紅茶など<br>
+            こだわりのドリンクとともに。
+          </p>
+          <span class="menu-card-price">Seasonal · Limited availability</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specials -->
+  <section class="specials" id="special">
+    <div class="container">
+      <div class="specials-header">
+        <div class="section-label reveal">Special Services</div>
+        <h2 class="section-heading reveal reveal-delay-1">特別なひとときに</h2>
+      </div>
+
+      <div class="specials-grid">
+        <!-- Anniversary -->
+        <div class="special-card reveal">
+          <svg class="special-icon" viewBox="0 0 48 48" fill="none" stroke="rgba(196,147,90,0.8)" stroke-width="1.2">
+            <circle cx="24" cy="24" r="20"/>
+            <path d="M24 12 C24 12 16 18 16 24 C16 28.4 19.6 32 24 32 C28.4 32 32 28.4 32 24 C32 18 24 12 24 12Z" stroke-width="1"/>
+            <path d="M20 36 L24 40 L28 36"/>
+          </svg>
+          <h3>記念日プレート</h3>
+          <p>
+            大切な方の記念日に、<br>
+            特別なプレートをご用意します。<br>
+            ご予約承り中。<br>
+            ＊お席のご予約は承っておりません
+          </p>
+        </div>
+
+        <!-- Cake -->
+        <div class="special-card reveal reveal-delay-1">
+          <svg class="special-icon" viewBox="0 0 48 48" fill="none" stroke="rgba(196,147,90,0.8)" stroke-width="1.2">
+            <rect x="8" y="24" width="32" height="16" rx="2"/>
+            <path d="M12 24 L12 18 Q12 14 16 14 Q20 14 20 18 L20 24"/>
+            <path d="M20 24 L20 16 Q20 12 24 12 Q28 12 28 16 L28 24"/>
+            <path d="M28 24 L28 18 Q28 14 32 14 Q36 14 36 18 L36 24"/>
+            <line x1="16" y1="14" x2="16" y2="10"/>
+            <line x1="24" y1="12" x2="24" y2="8"/>
+            <line x1="32" y1="14" x2="32" y2="10"/>
+          </svg>
+          <h3>ケーキ</h3>
+          <p>
+            季節のホールケーキは<br>
+            不定期にてご提供。<br>
+            SNSでの最新情報を<br>
+            チェックしてください。
+          </p>
+        </div>
+
+        <!-- Wedding -->
+        <div class="special-card reveal reveal-delay-2">
+          <svg class="special-icon" viewBox="0 0 48 48" fill="none" stroke="rgba(196,147,90,0.8)" stroke-width="1.2">
+            <path d="M24 38 L10 22 C8 19 8 15 11 13 C14 11 17 12 19 14 L24 20 L29 14 C31 12 34 11 37 13 C40 15 40 19 38 22 Z"/>
+            <path d="M24 38 L24 44"/>
+            <path d="M18 42 L30 42"/>
+          </svg>
+          <h3>Wedding</h3>
+          <p>
+            海を望む特別な空間で<br>
+            大切なウェディングを。<br>
+            詳しくはInstagramの<br>
+            ストーリーハイライトをご覧ください。
+          </p>
+        </div>
+
+        <!-- Pet -->
+        <div class="special-card reveal reveal-delay-3">
+          <svg class="special-icon" viewBox="0 0 48 48" fill="none" stroke="rgba(196,147,90,0.8)" stroke-width="1.2">
+            <ellipse cx="24" cy="30" rx="12" ry="10"/>
+            <circle cx="15" cy="16" r="5"/>
+            <circle cx="33" cy="16" r="5"/>
+            <circle cx="8" cy="28" r="4"/>
+            <circle cx="40" cy="28" r="4"/>
+          </svg>
+          <h3>ペット同伴</h3>
+          <p>
+            愛犬と一緒にお越しいただけます。<br>
+            1Fのテーブル席にてペット同伴可。<br>
+            詳しくはお問い合わせください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="gallery-header">
+        <div class="section-label reveal">Gallery</div>
+        <h2 class="section-heading-en reveal reveal-delay-1">Scenes from<br><em>The Boon</em></h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal"><div class="gallery-photo g1"></div></div>
+        <div class="gallery-item reveal reveal-delay-1"><div class="gallery-photo g2"></div></div>
+        <div class="gallery-item reveal reveal-delay-2"><div class="gallery-photo g3"></div></div>
+        <div class="gallery-item reveal reveal-delay-1"><div class="gallery-photo g4"></div></div>
+        <div class="gallery-item reveal reveal-delay-2"><div class="gallery-photo g5"></div></div>
+        <div class="gallery-item reveal reveal-delay-3"><div class="gallery-photo g6"></div></div>
+      </div>
+
+      <div class="gallery-caption reveal">
+        <p>最新の写真は Instagram でご覧いただけます</p>
+        <a href="https://www.instagram.com/__theboon__/" target="_blank" rel="noopener" class="gallery-instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          @__theboon__
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info -->
+  <section class="info" id="info">
+    <div class="container">
+      <div class="section-label reveal">Access & Hours</div>
+      <h2 class="section-heading reveal reveal-delay-1" style="margin-bottom:56px">ご来店案内</h2>
+
+      <div class="info-inner">
+        <!-- Hours -->
+        <div>
+          <div class="info-block reveal">
+            <h3>営業時間</h3>
+            <dl>
+              <div class="info-row">
+                <dt>ランチ・カフェ</dt>
+                <dd>11:30 – 16:00<br><small style="color:var(--text-muted)">予約不要・ウォークイン</small></dd>
+              </div>
+              <div class="info-row">
+                <dt>ディナー</dt>
+                <dd>17:30 – 21:00<br><small style="color:var(--text-muted)">5名以上・完全予約制・コース料理</small></dd>
+              </div>
+              <div class="info-row">
+                <dt>夜カフェ</dt>
+                <dd>不定期開催<br><small style="color:var(--text-muted)">Instagramにて告知</small></dd>
+              </div>
+            </dl>
+            <div class="info-note">
+              ランチ・カフェタイムの予約は承っておりません。<br>
+              記念日プレートのご予約は可能です（お席の予約は不可）。<br>
+              マラサダは不定期販売。最新情報はInstagramをご確認ください。
+            </div>
+          </div>
+
+          <div class="info-block reveal">
+            <h3>お席について</h3>
+            <dl>
+              <div class="info-row">
+                <dt>1F</dt>
+                <dd>テーブル席・キッズコーナー・お手洗いあり<br><small style="color:var(--text-muted)">ベビーカー可・ペット同伴可</small></dd>
+              </div>
+              <div class="info-row">
+                <dt>2F</dt>
+                <dd>テーブル席・カウンター席・ソファー席<br><small style="color:var(--text-muted)">ベビーカー不可</small></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal reveal-delay-1">
+          <div class="info-map">
+            <div class="info-map-grid"></div>
+            <div class="info-map-marker">
+              <div class="info-map-pin"></div>
+            </div>
+            <div class="info-map-label">The Boon · 島尾海岸</div>
+          </div>
+
+          <div class="info-block">
+            <h3>アクセス</h3>
+            <dl>
+              <div class="info-row">
+                <dt>住所</dt>
+                <dd>富山県氷見市<br>島尾海岸</dd>
+              </div>
+              <div class="info-row">
+                <dt>Instagram</dt>
+                <dd>
+                  <a href="https://www.instagram.com/__theboon__/" target="_blank" rel="noopener" style="color:var(--accent)">@__theboon__</a>
+                </dd>
+              </div>
+              <div class="info-row">
+                <dt>Threads</dt>
+                <dd>@__theboon__</dd>
+              </div>
+            </dl>
+            <div style="margin-top:24px">
+              <a href="https://maps.app.goo.gl/JbYQZqkRe2tKkk3W6?g_st=ic" target="_blank" rel="noopener" class="btn-map">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/>
+                  <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+                Google Maps で開く
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <p class="logo-en">The Boon</p>
+          <p class="logo-jp">ザブーン</p>
+          <p>
+            富山県氷見市・島尾海岸の<br>
+            海の見えるカフェ。<br>
+            波音とともにくつろぎのひとときを。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#menu">Lunch & Café</a></li>
+            <li><a href="#menu">Dinner Course</a></li>
+            <li><a href="#special">Special Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#info">Access</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li style="border:none;padding:8px 0;color:rgba(255,255,255,.45);font-size:12px">Lunch & Café<br>11:30 – 16:00</li>
+            <li style="border:none;padding:8px 0;color:rgba(255,255,255,.45);font-size:12px">Dinner<br>17:30 – 21:00<br>（5名以上・完全予約制）</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 The Boon. All rights reserved.</p>
+        <div class="footer-sns">
+          <a href="https://www.instagram.com/__theboon__/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll behavior
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
